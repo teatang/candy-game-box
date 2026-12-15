@@ -32,6 +32,10 @@
 
 ```text
 candy-game-box/
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml     # 推送 v* 标签自动部署至 GitHub Pages
+├── .release-it.ts               # release-it 自动化版本发布配置
 ├── index.html                   # 页面入口
 ├── package.json                 # 项目依赖与脚本
 ├── pnpm-lock.yaml               # pnpm 锁定文件
@@ -114,7 +118,15 @@ pnpm test
 
 # TypeScript 类型检查与生产构建
 pnpm build
+
+# 自动化版本发布（执行测试与构建 -> 更新版本/Tag -> 推送触发 GitHub Pages 部署）
+pnpm release
+
+# 发布预演（Dry Run，不实际写入提交或推送）
+pnpm release:dry
 ```
+
+> **GitHub Pages 首次启用提示**：在 GitHub 仓库的 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**，之后每次通过 `pnpm release` 推送 `v*` 标签即可自动构建并部署上线。
 
 ## 📄 开源协议
 
